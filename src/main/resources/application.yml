@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: spring-kafka-20251002
+  kafka:
+    bootstrap-servers: 127.0.0.1:9092,127.0.0.1:9093
+    consumer:
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.IntegerDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.IntegerSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+
