@@ -4,6 +4,7 @@ import org.apache.kafka.clients.consumer.ConsumerConfig;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.apache.kafka.clients.consumer.ConsumerRecords;
 import org.apache.kafka.clients.consumer.KafkaConsumer;
+import org.apache.kafka.clients.producer.ProducerConfig;
 import org.apache.kafka.common.serialization.IntegerDeserializer;
 import org.apache.kafka.common.serialization.StringDeserializer;
 
@@ -29,8 +30,9 @@ public class KafkaConsumerJava {
 
         propertiesLoc.put(ConsumerConfig.AUTO_OFFSET_RESET_CONFIG,
                           "earliest");
+
         try (KafkaConsumer<Integer,String> kafkaConsumerLoc = new KafkaConsumer<>(propertiesLoc)) {
-            kafkaConsumerLoc.subscribe(Arrays.asList("first-test"));
+            kafkaConsumerLoc.subscribe(Arrays.asList("first-topic"));
             while (true) {
                 ConsumerRecords<Integer, String> pollLoc = kafkaConsumerLoc.poll(Duration.ofMillis(1_000));
                 for (ConsumerRecord<Integer, String> rec : pollLoc) {
